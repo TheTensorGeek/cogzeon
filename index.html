@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cogzeon</title>
+<meta name="claude:search" content="Website for Cogzeon, a platform where college students do real AI projects with IIT PhD researchers and industry mentors in small batches. Visitors read how the warm-up and project path works, check their starting level, browse sample projects and prices, and send a request for a free workshop at their college. Ice-blue landing page with a large animated neural network diagram and hot pink accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident, honest landing page for students and mentors
+   IDEA a neural network diagram: a student's journey is a forward pass, Learn > Prove > Build > Rise
+   PICTURE a large network whose synapses fire pink as a signal travels from a concept to an outcome
+   COLOUR ice ground, deep ink bands, one hot pink signal colour
+   TYPE Space Grotesk for headings + Inter for text
+   LAYOUT title and facts across the top, network full width beneath; on phones the network runs top to bottom */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#cae7f1,#0a2b39);--muted:light-dark(#36545f,#a8c7d2);--line:light-dark(#9fc8d6,#215066);--pink:#ff2e7e;--pinkd:light-dark(#c8004f,#ff4f93);--deep:light-dark(#06222e,#0b3242)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:600}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:600}
+h3{font-size:20px;font-weight:600;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--muted);max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.go{background:var(--pinkd);border-color:var(--pinkd);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.chip:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Space Grotesk",sans-serif;letter-spacing:-.02em}
+nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a:hover{color:var(--pinkd)}
+.bar .btn{min-height:42px;flex:none}
+.hero{padding-bottom:24px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+.facts{display:grid;gap:14px}
+.fact{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.fact b{font:600 28px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--pinkd);min-width:3.6em}
+.fact span{color:var(--muted)}
+.fig{position:relative;min-height:400px;margin-top:36px;background:var(--card);border-radius:28px;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 14px Inter,sans-serif;fill:var(--ink)}
+svg .lt{font:700 15px "Space Grotesk",sans-serif;fill:var(--pinkd)}
+.ed{fill:none;stroke:var(--line);stroke-width:1.5;transition:stroke .3s}
+.ed.hot{stroke:var(--pink);stroke-width:3}
+.nd rect{fill:var(--soft);stroke:var(--line);stroke-width:1.5;transition:fill .3s}
+.nd.on rect{fill:var(--pink);stroke:var(--pink)}
+.nd.on text{fill:#06222e}
+.caption{margin-top:12px;color:var(--muted);font-size:14px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.why li svg{margin-top:4px}
+.why li b{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px}
+.soft{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.step{background:var(--card);border-radius:22px;padding:24px;border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.step .k{font:700 15px "Space Grotesk",sans-serif;color:var(--pinkd)}
+.step p{color:var(--muted)}
+.step small{font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
+.check{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.qs{display:grid;gap:8px}
+.qs label{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 12px;border-radius:12px;background:var(--soft);cursor:pointer}
+.qs input{width:20px;height:20px;accent-color:var(--pinkd);flex:none}
+.res{display:grid;gap:12px;align-content:center}
+.res b{font:600 30px "Space Grotesk",sans-serif;color:var(--pinkd)}
+.chips{margin-top:28px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;grid-template-rows:auto auto 1fr auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.tag.t{background:var(--pink);color:#06222e}
+.pj dl{margin:0;display:grid;gap:6px;font-size:14px}
+.pj dt{color:var(--muted)}
+.pj dd{margin:0 0 4px}
+.pj .ft{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;flex-wrap:wrap}
+.pj .ft b{font-family:"Space Grotesk",sans-serif;font-size:18px;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.tbl{width:100%;border-collapse:collapse;margin-top:32px;background:var(--card);border-radius:18px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--muted);font-weight:600}
+.tbl td:first-child{font:600 18px "Space Grotesk",sans-serif}
+.tbl td.p{font-weight:600;white-space:nowrap}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.c4{border-top:4px solid var(--pink);padding-top:16px;display:grid;gap:8px;align-content:start}
+.c4 p{color:var(--muted)}
+.honest{margin-top:28px;padding:16px 20px;border-radius:16px;background:var(--soft);font-weight:600}
+.deep{background:var(--deep);color:#e4f3f8}
+.deep .lede,.deep li span{color:#a8c7d2}
+.ment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.big{font:600 clamp(56px,8vw,96px)/1 "Space Grotesk",sans-serif;color:#ff4f93;letter-spacing:-.03em}
+.deep ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.deep li{border-top:1px solid #215066;padding-top:12px}
+.deep li b{display:block}
+.deep .btn{border-color:#e4f3f8;color:#e4f3f8}
+.deep .btn.go{background:#ff2e7e;border-color:#ff2e7e;color:#06222e}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Inter,sans-serif;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.out{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.small{font-size:14px;color:var(--muted)}
+.out pre{margin:0;white-space:pre-wrap;font:14px/1.5 Inter,sans-serif}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:32px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+summary{cursor:pointer;font:600 18px "Space Grotesk",sans-serif;padding:14px 0;min-height:44px}
+details p{padding-bottom:16px;color:var(--muted)}
+.end{background:var(--pink);color:#06222e;text-align:left}
+.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end .btn{border-color:#06222e;color:#06222e}
+.end .btn.go{background:#06222e;color:#fff}
+footer{background:var(--deep);color:#a8c7d2;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer b{color:#e4f3f8;display:block;margin-bottom:8px;font-family:"Space Grotesk",sans-serif;font-size:18px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:#ff4f93}
+.legal{border-top:1px solid #215066;margin-top:32px;padding-top:16px;font-size:14px}
+@media(max-width:980px){.steps,.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.bar{flex-wrap:wrap;gap:8px 16px}nav{order:3;width:100%;margin-left:0}.bar .btn{margin-left:auto}.top,.why,.ment,.ws,.check,.faq{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:600px){.steps,.cards4,.grid,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:500px;border-radius:20px}.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 16px}.stack td::before{content:attr(data-l);color:var(--muted);font:600 14px Inter,sans-serif}.stack td:first-child::before{content:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="#top" aria-label="Cogzeon home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 8 L15 15 L24 8 M6 22 L15 15 L24 22" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="6" cy="8" r="4" fill="currentColor"/><circle cx="6" cy="22" r="4" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="currentColor"/><circle cx="24" cy="22" r="4" fill="currentColor"/><circle cx="15" cy="15" r="5" fill="#ff2e7e"/></svg>Cogzeon</a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="projects.html">Projects</a><a href="library.html">Library</a><a href="#pricing">Pricing</a><a href="#beyond">Beyond the project</a><a href="#mentors">For mentors</a><a href="#faq">FAQ</a></nav>
+<a class="btn go" href="#workshop">Free workshop</a>
+</div>
+</header>
+
+<main id="top">
+<section class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Real AI projects that build how you think</h1>
+<p class="lede">Cogzeon connects students from every college with IIT PhD researchers and industry engineers. You prove you are ready, then build a real project in a batch of five, with a mentor who knows the field.</p>
+<div class="row" style="margin-top:28px"><a class="btn go" href="#projects">Find your project</a><a class="btn" href="#how">See how it works</a></div>
+</div>
+<div class="facts">
+<div class="fact"><b>5 max</b><span>students in a mentor’s batch, so you get real attention</span></div>
+<div class="fact"><b>1–2 wk</b><span>warm-up before you pay for the project</span></div>
+<div class="fact"><b>Free</b><span>concept library and college workshops</span></div>
+</div>
+</div>
+<div class="fig" id="net" role="img" aria-label="A neural network diagram of the Cogzeon path. Learn: neural nets, CNNs, transformers. Prove: warm-up, quiz, viva. Build: Builder, Engineer and Research projects. Rise: portfolio, paper, internship."><svg id="netsvg"></svg></div>
+<p class="caption">Every student’s path is a forward pass: what you learn feeds what you prove, which feeds what you build.</p>
+</div>
+</section>
+
+<section class="band soft">
+<div class="wrap why">
+<div>
+<h2>Your college shouldn’t decide the quality of your project</h2>
+<p class="lede">The name comes from cognition. We care about how you think and what you can build, not what you memorise. Students in tier-2 and tier-3 colleges have the talent; what they lack is a mentor and a real problem to work on.</p>
+</div>
+<ul>
+<li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#ff2e7e"/></svg><div><b>Mentors who do this for a living</b><span>IIT PhD researchers and engineers from industry, chosen with a strict scorecard.</span></div></li>
+<li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#ff2e7e"/></svg><div><b>Projects, not lectures</b><span>You start building in week one. The concepts you need come with the project.</span></div></li>
+<li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#ff2e7e"/></svg><div><b>Proof you built it</b><span>A public repo, a demo and a report you can show anyone. Strong work can become a paper.</span></div></li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<p class="lede">Four layers, the same as the network above. You only pay for a project once you have shown you are ready for it.</p>
+<div class="steps">
+<div class="step"><span class="k">Learn</span><h3>Free concept library</h3><p>Short, ordered videos on 16 ideas, from neural networks and CNNs to transformers, LLMs and reinforcement learning.</p><small><a href="library.html">Open the free library</a></small></div>
+<div class="step"><span class="k">Prove</span><h3>A 1–2 week warm-up</h3><p>Pick a project and do its warm-up: a prerequisite pack, a mini-project with an auto-grader, a quiz and a 10-minute viva.</p><small>₹499–999, credited to your project fee</small></div>
+<div class="step"><span class="k">Build</span><h3>Your project with a mentor</h3><p>6 to 12 weeks in a batch of up to five, with weekly calls on Cogzeon and reviews at each milestone.</p><small>Pay only after you pass the warm-up</small></div>
+<div class="step"><span class="k">Rise</span><h3>Show what you made</h3><p>Finish with a repo, a demo and a report. The best work can lead to a paper, a collaboration or an internship with us.</p><small>Earned, never sold</small></div>
+</div>
+<p class="note">Didn’t pass the warm-up? Retry once, or move to an easier project. Your warm-up fee carries over.</p>
+</div>
+</section>
+
+<section class="band soft" id="projects">
+<div class="wrap">
+<h2>Find a project at your level</h2>
+<p class="lede">Tick what is true for you and we will suggest where to start. Every project lists its prerequisites and its warm-up, so you know before you begin.</p>
+<div class="check">
+<div class="qs" id="qs">
+<label><input type="checkbox" id="q1" value="1">I can write loops and functions in Python</label>
+<label><input type="checkbox" id="q2" value="1">I have used NumPy or pandas on a real dataset</label>
+<label><input type="checkbox" id="q3" value="1">I have trained a model, even a small one</label>
+<label><input type="checkbox" id="q4" value="1">I have used PyTorch or TensorFlow</label>
+<label><input type="checkbox" id="q5" value="1">I have read a research paper end to end</label>
+</div>
+<div class="res" aria-live="polite"><span>Suggested start</span><b id="rt">Concept library</b><p id="rd" style="color:var(--muted)"></p><button class="btn go" id="rb" type="button">Show these projects</button></div>
+</div>
+<div class="row chips" id="chips" role="group" aria-label="Filter projects by track"></div>
+<div class="grid" id="grid"></div>
+<div class="row" style="margin-top:20px"><a class="btn" href="projects.html">See all cutting-edge projects</a></div>
+<p class="note">Featured projects from our catalogue. Each mentor sets the final scope with their batch.</p>
+</div>
+</section>
+
+<section class="band" id="pricing">
+<div class="wrap">
+<h2>Simple prices, paid only when you are ready</h2>
+<p class="lede">Fees are held by Cogzeon and released to your mentor in three parts as milestones are met. Engineer and Research tracks include GPU time.</p>
+<div style="overflow-x:auto">
+<table class="tbl stack">
+<thead><tr><th>Stage</th><th>What you get</th><th>Mentor</th><th>Length</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><a href="library.html">Concept library</a></td><td data-l="What you get">Ordered videos on 16 core AI ideas</td><td data-l="Mentor">Self-paced</td><td data-l="Length">Any time</td><td class="p" data-l="Price">Free</td></tr>
+<tr><td>Warm-up</td><td data-l="What you get">Prerequisite pack, mini-project, quiz, viva</td><td data-l="Mentor">Teaching assistants</td><td data-l="Length">1–2 weeks</td><td class="p" data-l="Price">₹499–999</td></tr>
+<tr><td>Builder</td><td data-l="What you get">A complete applied project, batch of up to 5</td><td data-l="Mentor">Industry mentor</td><td data-l="Length">8 weeks</td><td class="p" data-l="Price">₹5,999–7,999</td></tr>
+<tr><td>Engineer</td><td data-l="What you get">A production-style project, compute included</td><td data-l="Mentor">Senior industry mentor</td><td data-l="Length">8–10 weeks</td><td class="p" data-l="Price">₹9,999–14,999</td></tr>
+<tr><td>Research</td><td data-l="What you get">Paper reproduction, then a new question; career guidance included</td><td data-l="Mentor">IIT PhD researcher</td><td data-l="Length">12 weeks</td><td class="p" data-l="Price">₹24,999–39,999</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Colleges booking several batches pay about 40% less. One-to-one career guidance is ₹499 a session.</p>
+</div>
+</section>
+
+<section class="band soft" id="beyond">
+<div class="wrap">
+<h2>What a good project can lead to</h2>
+<p class="lede">The project is the start. Students who do well get help with the next step.</p>
+<div class="cards4">
+<div class="c4"><h3>Career guidance</h3><p>Free monthly group sessions on papers, GitHub, jobs, MS and PhD choices. One-to-one sessions at ₹499.</p></div>
+<div class="c4"><h3>Collaboration</h3><p>Strong students can join another mentor’s project, such as civil engineering and computer vision building a bridge crack detector together.</p></div>
+<div class="c4"><h3>Papers and travel</h3><p>Help writing up your work, finding conferences and applying for travel grants and programmes like MITACS, DAAD WISE and Charpak.</p></div>
+<div class="c4"><h3>Internship with us</h3><p>Top students may be invited to intern at Cogzeon. It is earned through your work and never sold.</p></div>
+</div>
+<p class="honest">We help and prepare you. We never guarantee papers, admissions, internships or jobs, and you should be wary of anyone who does.</p>
+</div>
+</section>
+
+<section class="band deep" id="mentors">
+<div class="wrap ment">
+<div>
+<h2>Mentor with Cogzeon</h2>
+<p class="lede">Guide a small batch on a project you care about. We find the students, check they are ready, and handle scheduling, calls and payments.</p>
+<ul>
+<li><b>Keep 80% of fees</b><span>90% in your first year if you are one of our first 10 founding mentors.</span></li>
+<li><b>Ready students only</b><span>Everyone in your batch has passed the project’s warm-up and viva.</span></li>
+<li><b>A load that fits your work</b><span>At most 3 batches at once for industry mentors and 2 for PhD mentors.</span></li>
+<li><b>Credit for research</b><span>PhD mentors are senior authors on papers from their batches, agreed in writing first.</span></li>
+</ul>
+</div>
+<div>
+<p class="big">≈ ₹30,000</p>
+<p class="lede">for one batch of 5 students over 8 weeks, at about 3 hours a week.</p>
+<p class="lede">We choose mentors with a five-part scorecard covering subject depth, teaching and reliability.</p>
+<div class="row" style="margin-top:24px"><a class="btn go" href="#contact">Apply to mentor</a></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="workshop">
+<div class="wrap ws">
+<div>
+<h2>Bring a free AI workshop to your college</h2>
+<p class="lede">A 90-minute session on what AI really is, live demos, and how to pick your first project. Free for students and colleges, online or on campus.</p>
+<ul style="margin:24px 0 0;padding-left:20px;display:grid;gap:8px">
+<li>Run by Cogzeon mentors</li>
+<li>Works for any branch, not only computer science</li>
+<li>Every attendee gets the free concept library</li>
+</ul>
+</div>
+<form id="wf" novalidate>
+<div class="two">
+<label class="f" for="wn">Your name<input id="wn" name="wn" required autocomplete="name"></label>
+<label class="f" for="wr">You are a<select id="wr" name="wr"><option>Student</option><option>Faculty member</option><option>Placement officer</option><option>Club lead</option></select></label>
+</div>
+<div class="two">
+<label class="f" for="we2">Email<input id="we2" name="we2" type="email" required autocomplete="email" inputmode="email"></label>
+<label class="f" for="wph">Phone (optional)<input id="wph" name="wph" type="tel" autocomplete="tel" inputmode="tel"></label>
+</div>
+<label class="f" for="wc">College<input id="wc" name="wc" required></label>
+<div class="two">
+<label class="f" for="wt">City<input id="wt" name="wt" required autocomplete="address-level2"></label>
+<label class="f" for="wa">Expected students<input id="wa" name="wa" type="number" min="10" step="10" value="100" inputmode="numeric"></label>
+</div>
+<label class="f" for="wm">Preferred month<select id="wm" name="wm"><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option></select></label>
+<label class="hp" for="wweb" aria-hidden="true">Leave this empty<input id="wweb" name="wweb" tabindex="-1" autocomplete="off"></label>
+<p class="small">We use these details only to arrange your workshop and never share them.</p>
+<p id="we" style="color:var(--pinkd);font-weight:600" role="alert" hidden>Please fill in your name, a valid email, your college and city.</p>
+<button class="btn go" type="submit" id="wsb">Request a workshop</button>
+<div class="out" id="wok" hidden><p><b>Request received.</b> Thank you. We will email you within a week to fix a date.</p></div>
+<div class="out" id="wo" hidden><p>We couldn’t send this from here. Please copy it and email it to <b>hello@cogzeon.com</b>.</p><pre id="wp"></pre><div class="row"><button class="btn" type="button" id="wcp">Copy request</button></div></div>
+</form>
+</div>
+</section>
+
+<section class="band soft" id="faq">
+<div class="wrap">
+<h2>Questions students ask</h2>
+<div class="faq">
+<details><summary>Do I need to be good at coding?</summary><p>No. Builder projects start from basic Python, and each warm-up tells you exactly what to brush up. If you are new, start with the free concept library.</p></details>
+<details><summary>What if I fail the warm-up?</summary><p>You can retry once, or move to an easier project. The warm-up fee carries over, so you don’t pay twice.</p></details>
+<details><summary>Do I need a GPU?</summary><p>No. Builder projects run on a laptop or free cloud GPUs. Engineer and Research tracks include paid GPU time in the fee.</p></details>
+<details><summary>Is a job or internship guaranteed?</summary><p>No. We help you build real work and prepare you for what comes next. An internship with Cogzeon is offered only to students whose work earns it.</p></details>
+<details><summary>Can I pay my mentor directly?</summary><p>No. All payments, calls and files stay on Cogzeon. It protects you, keeps reviews honest and lets us step in if something goes wrong.</p></details>
+<details><summary>Will I get a certificate?</summary><p>Yes, but the certificate is the least of it. Your repo, demo and report are what people will look at.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band end">
+<div class="wrap">
+<h2>Start with one real project</h2>
+<div class="row"><a class="btn go" href="#projects">Find your project</a><a class="btn" href="#workshop">Book a free workshop</a></div>
+</div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+<div class="wrap">
+<div><b>Cogzeon</b><p>Real AI projects that build how you think. Mentor-led projects for students from every college in India.</p><p style="margin-top:12px">Write to us: <span style="color:#e4f3f8">hello@cogzeon.com</span></p></div>
+<div><b>Students</b><a href="#how">How it works</a><a href="projects.html">Projects</a><a href="library.html">Concept library</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<div><b>Mentors and colleges</b><a href="#mentors">Become a mentor</a><a href="#workshop">Free workshops</a><a href="#beyond">Career guidance</a></div>
+</div>
+<div class="wrap legal">© 2026 Cogzeon. Projects shown are samples.</div>
+</footer>
+
+<script>
+{
+const L=[{t:'Learn',n:['Neural nets','CNNs','Transformers']},{t:'Prove',n:['Warm-up','Quiz','Viva']},{t:'Build',n:['Builder','Engineer','Research']},{t:'Rise',n:['Portfolio','Paper','Internship']}];
+const s=document.getElementById('netsvg');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pos=[];
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const vert=W<640;let h='',e='';pos=[];
+L.forEach((l,i)=>{pos[i]=[];
+if(!vert){const cw=W/4,cx=cw*i+cw/2,pw=Math.min(150,cw-48),ph=42,top=70,gap=(H-top-30-ph*3)/2;
+h+=`<text class="lt" x="${cx}" y="42" text-anchor="middle">${l.t}</text>`;
+l.n.forEach((n,j)=>{const y=top+j*(ph+gap);pos[i][j]={x:cx-pw/2,y,w:pw,h:ph}})}
+else{const rh=(H-20)/4,top=rh*i+14,pw=(W-32-16)/3,ph=40;
+h+=`<text class="lt" x="16" y="${top+18}">${l.t}</text>`;
+l.n.forEach((n,j)=>{pos[i][j]={x:16+j*(pw+8),y:top+34,w:pw,h:ph}})}});
+for(let i=0;i<3;i++)pos[i].forEach((a,j)=>pos[i+1].forEach((b,k)=>{
+const d=vert?`M${a.x+a.w/2} ${a.y+a.h} C${a.x+a.w/2} ${a.y+a.h+30},${b.x+b.w/2} ${b.y-30},${b.x+b.w/2} ${b.y}`:`M${a.x+a.w} ${a.y+a.h/2} C${a.x+a.w+50} ${a.y+a.h/2},${b.x-50} ${b.y+b.h/2},${b.x} ${b.y+b.h/2}`;
+e+=`<path class="ed" data-e="${i}-${j}-${k}" d="${d}"/>`}));
+L.forEach((l,i)=>l.n.forEach((n,j)=>{const p=pos[i][j];h+=`<g class="nd" data-n="${i}-${j}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.h/2}"/><text x="${p.x+p.w/2}" y="${p.y+p.h/2+5}" text-anchor="middle">${n}</text></g>`}));
+s.innerHTML=e+h+'<circle id="pulse" r="7" fill="#ff2e7e" opacity="0"/>';
+if(still)light([0,0,0,0],3);
+};
+const light=(c,upto)=>{s.querySelectorAll('.on,.hot').forEach(x=>x.classList.remove('on','hot'));
+for(let i=0;i<=upto&&i<4;i++){const g=s.querySelector(`[data-n="${i}-${c[i]}"]`);if(g)g.classList.add('on');
+if(i>0){const p=s.querySelector(`[data-e="${i-1}-${c[i-1]}-${c[i]}"]`);if(p)p.classList.add('hot')}}};
+const ro=new ResizeObserver(draw);ro.observe(s);
+if(!still){
+let chain=[0,0,0,0],seg=-1,t0=0;
+const pick=()=>{chain=[0,1,2,3].map(()=>Math.floor(Math.random()*3));seg=0;t0=performance.now();light(chain,0)};
+const tick=now=>{
+const dot=s.querySelector('#pulse');
+if(dot){
+if(seg<0||seg>4)pick();
+else if(seg<3){const p=s.querySelector(`[data-e="${seg}-${chain[seg]}-${chain[seg+1]}"]`);const k=Math.min(1,(now-t0)/750);
+if(p){const pt=p.getPointAtLength(p.getTotalLength()*k);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('opacity',1)}
+if(k>=1){seg++;t0=now;light(chain,seg)}}
+else{dot.setAttribute('opacity',0);if(now-t0>1400){seg=-1}}}
+requestAnimationFrame(tick)};
+requestAnimationFrame(tick)}
+
+const P=[
+{t:'Spotting factory defects from just a few examples',tr:'Builder',lv:'Beginner',d:'Computer vision',w:'8 weeks',m:'Industry mentor',p:'₹6,999',pre:'Python, NumPy, CNN basics',wu:'Find scratches in 50 sample images with a pretrained model'},
+{t:'Understanding chaotic Indian road scenes',tr:'Builder',lv:'Beginner',d:'Computer vision',w:'8 weeks',m:'Industry mentor',p:'₹6,999',pre:'Python, NumPy, CNN basics',wu:'Fine-tune a detector on 100 labelled road images'},
+{t:'A voice assistant for farmers in their own dialect',tr:'Engineer',lv:'Intermediate',d:'Speech and LLMs',w:'10 weeks',m:'Senior industry mentor',p:'₹12,999',pre:'Python, APIs, transformer basics',wu:'Build a text Q&A bot over 20 crop advisory PDFs'},
+{t:'Reading handwritten Indian forms and records',tr:'Engineer',lv:'Intermediate',d:'Document AI',w:'10 weeks',m:'Senior industry mentor',p:'₹11,999',pre:'PyTorch basics, CNNs, transformers',wu:'Pull fields out of 30 printed forms with an open OCR model'},
+{t:'Small reasoning models for Indian-language maths',tr:'Research',lv:'Advanced',d:'LLMs and reasoning',w:'12 weeks',m:'IIT PhD researcher',p:'₹29,999',pre:'PyTorch, transformers, reading papers',wu:'Test two small open models on 50 Hindi word problems'},
+{t:'Teaching a low-cost robot arm with a vision-language-action model',tr:'Research',lv:'Advanced',d:'Robotics',w:'12 weeks',m:'IIT PhD researcher',p:'₹34,999',pre:'PyTorch, RL basics, reading papers',wu:'Run a pretrained robot policy in simulation and report its success rate'}];
+const tracks=['All','Builder','Engineer','Research'];let cur='All';
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+const render=()=>{
+chips.innerHTML=tracks.map(t=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===cur}">${t==='All'?'All projects':t}</button>`).join('');
+grid.innerHTML=P.filter(x=>cur==='All'||x.tr===cur).map(x=>`<article class="pj"><div class="tags"><span class="tag t">${x.tr}</span><span class="tag">${x.lv}</span><span class="tag">${x.d}</span></div><h3>${x.t}</h3><dl><dt>You should know</dt><dd>${x.pre}</dd><dt>Warm-up</dt><dd>${x.wu}</dd></dl><div class="ft"><span>${x.w} · ${x.m}</span><b>${x.p}</b></div></article>`).join('')};
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b){cur=b.dataset.t;render()}});
+render();
+
+const R={lib:['Concept library','Start with the free videos, then take a Builder warm-up when you are comfortable with Python.','All'],b:['Builder track','You are ready for a Builder warm-up. You will finish with a complete applied project.','Builder'],e:['Engineer track','You can handle an Engineer project with real data, deployment and compute.','Engineer'],r:['Research track','You are ready to reproduce a paper with a PhD mentor, then work on a new question.','Research']};
+const qs=[1,2,3,4,5].map(i=>document.getElementById('q'+i));
+let rec=R.lib;
+const score=()=>{const c=qs.map(q=>q.checked),n=c.filter(Boolean).length;
+rec=c[2]&&c[3]&&c[4]&&n>=4?R.r:n>=3&&c[2]?R.e:c[0]?R.b:R.lib;
+document.getElementById('rt').textContent=rec[0];document.getElementById('rd').textContent=rec[1];
+document.getElementById('rb').textContent=rec[2]==='All'?'Show all projects':'Show '+rec[2]+' projects'};
+qs.forEach(q=>q.addEventListener('change',score));score();
+document.getElementById('rb').addEventListener('click',()=>{cur=rec[2];render();grid.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
+
+const FORM_URL='https://script.google.com/macros/s/AKfycbxxKc84WfXob5Y2wjri0BZ7T2sXErjCd1TptA4y5P3siIeRwcqxGt7CvXozo-l_WAjwvA/exec';
+const f=document.getElementById('wf'),out=document.getElementById('wo'),ok=document.getElementById('wok'),pre=document.getElementById('wp'),err=document.getElementById('we'),sb=document.getElementById('wsb');
+const v=id=>document.getElementById(id).value.trim();
+const fallback=d=>{pre.textContent=`Workshop request for Cogzeon\nName: ${d.name} (${d.role})\nEmail: ${d.email}\nPhone: ${d.phone||'Not given'}\nCollege: ${d.college}, ${d.city}\nExpected students: ${d.students||'Not sure'}\nPreferred month: ${d.month}`;out.hidden=false};
+f.addEventListener('submit',ev=>{ev.preventDefault();
+const d={name:v('wn'),role:v('wr'),email:v('we2'),phone:v('wph'),college:v('wc'),city:v('wt'),students:v('wa'),month:v('wm'),website:v('wweb'),page:location.hostname};
+if(!d.name||!d.college||!d.city||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.hidden=false;out.hidden=true;ok.hidden=true;return}
+err.hidden=true;out.hidden=true;ok.hidden=true;
+if(d.website){ok.hidden=false;return}
+if(!FORM_URL){fallback(d);return}
+sb.disabled=true;sb.textContent='Sending…';
+fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+.then(()=>{ok.hidden=false;f.reset()})
+.catch(()=>fallback(d))
+.finally(()=>{sb.disabled=false;sb.textContent='Request a workshop'})});
+const cp=document.getElementById('wcp');
+cp.addEventListener('click',()=>{navigator.clipboard.writeText(pre.textContent).then(()=>{cp.textContent='Copied'}).catch(()=>{cp.textContent='Select the text above to copy'})});
+}
+</script>
+</body>
+</html>

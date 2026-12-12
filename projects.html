@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cogzeon projects</title>
+<meta name="claude:search" content="Cogzeon's catalogue of cutting-edge AI projects for students and mentors, across 12 AI domains and 12 application areas such as healthcare, agriculture, climate, education and finance. Visitors use a clickable domain-by-application map and filters to find projects aimed at a research paper, an industry-grade system or a startup, each with entry roles for Builder, Engineer and Research students. Ice-blue page with a pink heat-map grid and project cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident and honest: frontier work, no promised outcomes
+   IDEA a research lab's map of open problems: AI methods down the side, the world's problems across the top
+   PICTURE a domain-by-application grid whose cells light pink by how many projects sit there; click a cell to filter
+   COLOUR ice ground, deep ink, hot pink signal (same as the Cogzeon site)
+   TYPE Space Grotesk for headings + Inter for text
+   LAYOUT title and facts, then the grid full width, then filters and project cards; domains and project types explained below */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#cae7f1,#0a2b39);--muted:light-dark(#36545f,#a8c7d2);--line:light-dark(#9fc8d6,#215066);--pink:#ff2e7e;--pinkd:light-dark(#c8004f,#ff4f93);--deep:light-dark(#06222e,#0b3242)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:600}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
+h3{font-size:20px;font-weight:600;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--muted);max-width:64ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.go{background:var(--pinkd);border-color:var(--pinkd);color:#fff}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Space Grotesk",sans-serif;letter-spacing:-.02em;flex:none}
+nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a[aria-current]{color:var(--pinkd);box-shadow:inset 0 -2px 0 var(--pinkd)}
+.bar .btn{min-height:42px;flex:none}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{border-top:1px solid var(--line);padding-top:10px}
+.fact b{display:block;font:600 30px "Space Grotesk",sans-serif;color:var(--pinkd);white-space:nowrap}
+.fact span{color:var(--muted);font-size:15px}
+.gridwrap{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px 64px 20px 20px;overflow-x:auto}
+.mx{border-collapse:separate;border-spacing:4px;width:100%;min-width:880px;table-layout:fixed}
+.mx col.lab{width:250px}
+.mx th{font:600 13px Inter,sans-serif;color:var(--muted);text-align:left;padding:4px}
+.mx thead th{height:130px;vertical-align:bottom;white-space:nowrap;overflow:visible}
+.mx thead th span{display:inline-block;transform:rotate(-40deg);transform-origin:left bottom;margin-left:18px}
+.mx tbody th{white-space:normal;color:var(--ink);font-size:14px;padding-right:10px;line-height:1.25}
+.mx td{padding:0}
+.cell{width:100%;min-width:40px;height:40px;border:0;border-radius:10px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--ink);background:var(--soft)}
+.cell:disabled{cursor:default;background:transparent;outline:1px dashed var(--line);outline-offset:-1px}
+.cell.l1{background:color-mix(in srgb,var(--pink) 35%,var(--card));color:var(--ink)}
+.cell.l2{background:color-mix(in srgb,var(--pink) 65%,var(--card));color:#06222e}
+.cell.l3{background:var(--pink);color:#06222e}
+.cell.on{outline:3px solid var(--ink);outline-offset:-3px}
+.mxnote{color:var(--muted);font-size:14px;margin-top:12px}
+.filters{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;margin-top:8px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+select{font:16px Inter,sans-serif;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin-top:18px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.clear{background:none;border:0;color:var(--pinkd);font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.tag.o{background:var(--pink);color:#06222e}
+.pj p{color:var(--muted)}
+.pj p b{color:var(--ink)}
+.roles{display:grid;gap:6px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.roles div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}
+.roles b{font-family:"Space Grotesk",sans-serif}
+.meta{display:grid;gap:6px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.meta span{color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--card);border-radius:22px;border:1px dashed var(--line)}
+.soft{background:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.three div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start}
+.three p{color:var(--muted)}
+.three ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:4px}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.ladder div{padding:22px;display:grid;gap:8px;align-content:start;background:var(--card)}
+.ladder div+div{border-left:1px solid var(--line)}
+.ladder b{font:600 20px "Space Grotesk",sans-serif}
+.ladder span{color:var(--pinkd);font-weight:600;font-size:14px}
+.ladder p{color:var(--muted)}
+.doms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.dm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;align-content:start}
+.dm p{color:var(--muted);font-size:15px}
+.dm button{justify-self:start}
+.honest{margin-top:24px;padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.end{background:var(--pink);color:#06222e}
+.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end .btn{border-color:#06222e;color:#06222e}
+.end .btn.go{background:#06222e;color:#fff}
+footer{background:var(--deep);color:#a8c7d2;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{text-decoration:none}
+footer a:hover{color:#ff4f93}
+@media(max-width:980px){.doms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.bar{flex-wrap:wrap;gap:8px 16px}nav{order:3;width:100%;margin-left:0}.bar .btn{margin-left:auto}.top{grid-template-columns:minmax(0,1fr);gap:24px}.grid,.three{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:minmax(0,1fr)}.ladder div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){.mx{min-width:740px}.mx col.lab{width:132px}.mx tbody th{position:sticky;left:0;z-index:1;background:var(--card);font-size:13px}.swipe{display:block!important}.doms{grid-template-columns:minmax(0,1fr)}.fact b{font-size:24px}.gridwrap{padding:12px;border-radius:20px}.roles div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="index.html" aria-label="Cogzeon home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 8 L15 15 L24 8 M6 22 L15 15 L24 22" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="6" cy="8" r="4" fill="currentColor"/><circle cx="6" cy="22" r="4" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="currentColor"/><circle cx="24" cy="22" r="4" fill="currentColor"/><circle cx="15" cy="15" r="5" fill="#ff2e7e"/></svg>Cogzeon</a>
+<nav aria-label="Main"><a href="index.html#how">How it works</a><a href="projects.html" aria-current="page">Projects</a><a href="library.html">Library</a><a href="index.html#pricing">Pricing</a><a href="index.html#mentors">For mentors</a><a href="index.html#faq">FAQ</a></nav>
+<a class="btn go" href="index.html#workshop">Free workshop</a>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Projects at the edge of AI</h1>
+<p class="lede">Problems that researchers and companies are working on right now, chosen so the work can become a paper, an industry-grade system or a startup. The mentor and the student both put their name on it. Every project has a way in for Builder, Engineer and Research students.</p>
+</div>
+<div class="facts">
+<div class="fact"><b id="fDom">12</b><span>AI domains</span></div>
+<div class="fact"><b id="fApp">12</b><span>application areas</span></div>
+<div class="fact"><b id="fPj">0</b><span>open projects</span></div>
+</div>
+</div>
+<div class="gridwrap" id="gw"><table class="mx" id="mx" aria-label="Number of projects by AI domain and application area"></table></div>
+<p class="mxnote swipe" style="display:none">Swipe the grid sideways to see all 12 application areas.</p>
+<p class="mxnote">Each cell counts projects for that AI domain and application area. Darker pink means more projects. Tap a cell to see them.</p>
+</div>
+</section>
+
+<section class="band soft" id="list">
+<div class="wrap">
+<h2>Find your project</h2>
+<div class="filters">
+<label class="f" for="fd">AI domain<select id="fd"><option value="">All domains</option></select></label>
+<label class="f" for="fa">Application area<select id="fa"><option value="">All areas</option></select></label>
+<div class="f" style="display:grid;gap:6px;font-weight:600;font-size:15px"><span id="olab">Aiming for</span><div class="chips" id="fo" role="group" aria-labelledby="olab"></div></div>
+<div class="f" style="display:grid;gap:6px;font-weight:600;font-size:15px"><span id="llab">Your level</span><div class="chips" id="fl" role="group" aria-labelledby="llab"></div></div>
+</div>
+<div class="count" aria-live="polite"><span id="cnt"></span><button class="clear" id="clr" type="button" hidden>Clear filters</button></div>
+<div class="grid" id="grid"></div>
+<p class="mxnote">These are proposed problem statements. Each mentor shapes the final scope, data and goals with their batch.</p>
+</div>
+</section>
+
+<section class="band" id="kinds">
+<div class="wrap">
+<h2>Three kinds of outcome</h2>
+<p class="lede">Each project says what it is aiming for. Many aim for two.</p>
+<div class="three">
+<div><h3>Research paper</h3><p>A new result, dataset or benchmark written up with your mentor as co-author.</p><ul><li>First goal: an arXiv preprint or a workshop paper at a top conference</li><li>Stretch goal: a main conference or journal</li><li>Authorship order agreed in writing before work starts</li></ul></div>
+<div><h3>Industry-grade system</h3><p>Something that works on real data, at real scale, the way companies build it.</p><ul><li>Clean code, tests, a demo and a deployment</li><li>Measured against a real baseline, with costs</li><li>Can be shown to hiring teams or a partner company</li></ul></div>
+<div><h3>Startup</h3><p>A product built with your mentor, tested with real users, and introductions to people who can help.</p><ul><li>A working prototype and at least 20 user conversations</li><li>Intros to founders, investors or pilot customers where it fits</li><li>Ownership and equity agreed in writing up front</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="ladder">
+<div class="wrap">
+<h2>One frontier problem, three ways in</h2>
+<p class="lede">You don’t need to be advanced to work on something new. Every project is split so each level does real work that the paper or product needs.</p>
+<div class="ladder">
+<div><span>Builder · 8 weeks</span><b>Data and baselines</b><p>Collect and clean data, build a test set, reproduce existing results. Datasets and benchmarks are papers in their own right.</p></div>
+<div><span>Engineer · 8–10 weeks</span><b>The working system</b><p>Build, train and deploy the full pipeline, measure it properly and make it fast and cheap enough to use.</p></div>
+<div><span>Research · 12 weeks</span><b>The new idea</b><p>Propose and test a new method, run the experiments and ablations, and write the paper with your mentor.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="domains">
+<div class="wrap">
+<h2>The 12 domains of AI we cover</h2>
+<p class="lede">AI splits into methods (what the model does) and applications (where it is used). These are the methods, with the active sub-areas inside each.</p>
+<div class="doms" id="doms"></div>
+<p class="honest"><b>Honest note.</b> A paper, product or startup is a goal we work towards, not a promise. Workshop papers and preprints are realistic first goals for strong batches. Some projects need ethics approval or a partner such as a hospital, and we arrange that before work starts.</p>
+</div>
+</section>
+
+<section class="band end">
+<div class="wrap">
+<h2>Found one you’d love to work on?</h2>
+<div class="row"><a class="btn go" href="library.html">Check what you need to learn</a><a class="btn" href="index.html#mentors">Propose one as a mentor</a></div>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="wrap"><span>© 2026 Cogzeon. Project list updated December 2026.</span><span><a href="index.html">Home</a> · <a href="library.html">Library</a> · <a href="index.html#faq">FAQ</a></span></div>
+</footer>
+
+<script>
+{
+const D=[
+{k:'llm',n:'LLMs and reasoning',s:'Pre-training and fine-tuning · reasoning and test-time compute · long context and memory · Indian-language LLMs · evaluation · hallucination'},
+{k:'agent',n:'AI agents',s:'Tool use · computer-use and web agents · multi-agent systems · planning · coding agents · agent reliability'},
+{k:'mm',n:'Multimodal and vision-language',s:'VLMs · document AI and OCR · video understanding · multimodal search · grounding and hallucination'},
+{k:'cv',n:'Computer vision and 3D',s:'Detection and segmentation · open-vocabulary vision · 3D reconstruction and Gaussian splatting · anomaly detection · deepfake detection'},
+{k:'speech',n:'Speech and voice AI',s:'Speech recognition · text to speech · speech translation · voice agents · low-resource and code-mixed speech · speech for health'},
+{k:'gen',n:'Generative media',s:'Image and video generation · 3D generation · controllable generation · synthetic data · watermarking and provenance'},
+{k:'robot',n:'Robotics and embodied AI',s:'Vision-language-action models · manipulation · navigation and drones · sim-to-real · imitation learning'},
+{k:'rl',n:'Reinforcement learning and decisions',s:'RL for LLMs · offline RL · multi-agent RL · control and operations · bandits'},
+{k:'trust',n:'Trustworthy AI',s:'Interpretability · safety and red-teaming · fairness · privacy and federated learning · robustness'},
+{k:'edge',n:'Efficient and edge AI',s:'Quantisation and distillation · small models · on-device AI · TinyML · fast and cheap inference'},
+{k:'data',n:'Time series, graphs and tabular data',s:'Forecasting and time-series foundation models · graph ML · tabular ML · recommendation · fraud and anomaly detection · causal inference'},
+{k:'sci',n:'AI for science, health and climate',s:'Medical imaging · protein and drug design · materials · weather and climate · earth observation'}];
+const A=[
+{k:'health',n:'Healthcare'},{k:'agri',n:'Agriculture'},{k:'climate',n:'Climate and energy'},{k:'edu',n:'Education'},{k:'gov',n:'Governance and law'},{k:'fin',n:'Finance'},{k:'mob',n:'Mobility'},{k:'mfg',n:'Manufacturing'},{k:'retail',n:'Retail and commerce'},{k:'media',n:'Media and security'},{k:'sci',n:'Science'},{k:'core',n:'Core AI methods'}];
+const O={P:'Research paper',I:'Industry-grade',S:'Startup'};
+const PJ=[
+{d:'llm',a:'edu',t:'Small reasoning models for Indian-language maths',p:'Teach a 1–3 billion parameter model to solve maths word problems step by step in Hindi, Tamil and Bengali, cheaply enough to run on a phone.',w:'Reasoning models are the frontier, but almost all work is in English and needs huge models.',o:'PS',B:'Build a verified Indian-language word-problem test set',E:'Fine-tune, quantise and serve the model in an app',R:'A new distillation or test-time-compute method',v:'ACL, EMNLP or NAACL (including Findings), NeurIPS workshops',s:'A vernacular homework helper for school and college students',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'llm',a:'gov',t:'An Indian-context benchmark for LLMs',p:'Measure how well LLMs know Indian law, government schemes, history and everyday life, across 10 languages, with questions written by native speakers.',w:'Benchmarks decide which models win, and Indian knowledge is barely measured.',o:'PI',B:'Write and verify questions in your own language',E:'Build the evaluation harness and a public leaderboard',R:'Analyse where and why models fail, and test fixes',v:'NeurIPS Datasets and Benchmarks track, ACL or EMNLP',s:'',c:'Free GPU',m:'Either'},
+{d:'llm',a:'gov',t:'Catching unsupported claims in long-document answers',p:'Detect sentences in an LLM’s answer that are not backed by the court judgment, contract or policy it was given.',w:'Hallucination is the main blocker for LLMs in law, finance and medicine.',o:'PIS',B:'Label claims as supported or not in real answers',E:'Build a checker that highlights unsupported sentences',R:'A new, cheaper way to verify claims at scale',v:'EMNLP or ACL, trustworthy NLP workshops',s:'A verification layer for legal and enterprise chatbots',c:'Paid GPU (included)',m:'Either'},
+{d:'llm',a:'edu',t:'An AI tutor that remembers how each student thinks',p:'Give an LLM tutor long-term memory of a student’s misconceptions across weeks, and test whether it teaches better.',w:'Memory and personalisation are open problems, and tutoring is one of the most valuable uses of LLMs.',o:'PS',B:'Collect and tag common misconceptions in one subject',E:'Build the tutor with a memory store and run it with real students',R:'Design and evaluate the memory method in a controlled study',v:'AIED, EDM, or learning-at-scale venues',s:'A personal tutor for exam preparation',c:'Free GPU',m:'Either'},
+{d:'agent',a:'gov',t:'Agents that complete Indian online forms for people who struggle with them',p:'An agent that fills scholarship, pension or ration-card forms on mock portals from a voice conversation in the user’s language, asking before each step.',w:'Computer-use agents are new and unreliable, and accessibility is where they could help most.',o:'PS',B:'Build realistic mock portals and task scripts',E:'Build the voice-to-agent pipeline with confirmations',R:'Measure and reduce agent errors on long forms',v:'NeurIPS Datasets and Benchmarks track, ICLR agent workshops, CHI',s:'An assisted digital-services app for rural users',c:'Paid GPU (included)',m:'Either'},
+{d:'agent',a:'core',t:'Why do agents fail on long tasks?',p:'Build a test bed of 50-step tasks and study where agents go wrong: planning, memory, tool errors or giving up.',w:'Agent reliability is one of the biggest open questions in AI right now.',o:'P',B:'Write tasks and record human solutions',E:'Build the harness that runs and logs open agents',R:'A new recovery or self-checking strategy',v:'ICLR or NeurIPS (agent workshops), ACL',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'agent',a:'mfg',t:'A coding agent that modernises old software',p:'Use a team of agents to translate legacy Java or COBOL modules into modern code, with tests proving nothing broke.',w:'Coding agents are moving from demos to real enterprise use, and legacy code is a huge cost for Indian IT firms.',o:'IS',B:'Collect legacy modules and write their tests',E:'Build the multi-agent pipeline and a review interface',R:'',v:'',s:'A code-migration service for IT services companies',c:'Paid GPU (included)',m:'Industry'},
+{d:'agent',a:'sci',t:'A literature-review agent that never invents a citation',p:'An agent that searches papers, reads them and writes a review where every claim links to the exact passage it came from.',w:'Research agents are booming, but made-up citations make most of them unsafe to use.',o:'PS',B:'Build a test set of questions with correct sources',E:'Build the search, reading and citation pipeline',R:'A method to verify every citation automatically',v:'ACL or EMNLP, scholarly document processing workshops',s:'A research assistant for students and labs',c:'Free GPU',m:'Either'},
+{d:'mm',a:'gov',t:'Reading handwritten Indian forms and records',p:'Use a vision-language model to read handwritten and printed forms in mixed scripts, such as land records and prescriptions, and output clean data.',w:'Document AI for Indian scripts is far behind English, and the demand from government and business is huge.',o:'PIS',B:'Collect and label a multi-script document dataset (with consent)',E:'Fine-tune a small VLM and build an extraction API',R:'Better handling of mixed scripts and poor scans',v:'ICDAR, ICVGIP, CVPR document workshops',s:'Document digitisation for banks, hospitals and offices',c:'Paid GPU (included)',m:'Either'},
+{d:'mm',a:'edu',t:'Ask questions about any lecture video, in your language',p:'Split long lecture videos into chapters, answer questions with timestamps, and summarise in Indian languages.',w:'Long-video understanding is a hard open problem, and India has millions of hours of lecture video.',o:'PS',B:'Build a question-and-answer set over real lectures',E:'Build the video search and answer app',R:'Better long-video retrieval and grounding',v:'CVPR or ICCV workshops, ACL multimodal tracks',s:'A study companion for NPTEL and YouTube lectures',c:'Paid GPU (included)',m:'Either'},
+{d:'mm',a:'core',t:'Why VLMs misread charts and diagrams',p:'Build a benchmark of charts and diagrams where VLMs fail, find the causes and test a fix.',w:'VLMs are used to read reports and papers, yet they still misread simple charts.',o:'P',B:'Create and verify chart questions',E:'Run open VLMs and analyse the errors',R:'A training or prompting fix that reduces errors',v:'CVPR, NeurIPS or ACL workshops',s:'',c:'Free GPU',m:'PhD researcher'},
+{d:'mm',a:'retail',t:'Search a shop by photo and voice in Hindi',p:'Let shoppers find products by taking a photo and saying what they want in their own language.',w:'Multimodal search is replacing typed search, and Indian-language commerce is growing fastest.',o:'IS',B:'Build a labelled product image and query set',E:'Build the multimodal search engine and app',R:'',v:'',s:'Vernacular visual search for small online sellers',c:'Free GPU',m:'Industry'},
+{d:'cv',a:'mob',t:'Understanding chaotic Indian road scenes',p:'Detect and track auto-rickshaws, cattle, handcarts and jaywalkers in Indian traffic, including objects the model never saw in training.',w:'Self-driving research is built on Western roads, and open-vocabulary detection is new.',o:'PI',B:'Label new classes and hard cases on Indian road video',E:'Fine-tune and run a real-time detector on a dashcam',R:'Open-vocabulary detection that adapts to Indian roads',v:'CVPR, ICCV or WACV workshops, ICVGIP',s:'',c:'Free GPU',m:'Either'},
+{d:'cv',a:'mfg',t:'Spotting factory defects from just a few examples',p:'Find scratches, cracks and missing parts on production lines when only a handful of defect photos exist.',w:'Vision foundation models now make few-shot anomaly detection practical for small factories.',o:'IS',B:'Collect and label images from a real or open dataset',E:'Build the detector with a dashboard for the line',R:'',v:'',s:'Plug-and-play quality inspection for MSME factories',c:'Free GPU',m:'Industry'},
+{d:'cv',a:'media',t:'3D digital twins of Indian monuments from phone videos',p:'Turn ordinary phone videos into accurate, viewable 3D models of temples and heritage sites using Gaussian splatting.',w:'Gaussian splatting is one of the fastest-moving areas in 3D vision.',o:'PS',B:'Capture and prepare video of local heritage sites',E:'Build the reconstruction pipeline and web viewer',R:'Better reconstruction from shaky, crowded video',v:'CVPR or ECCV workshops, ICVGIP',s:'Virtual tours for tourism and heritage boards',c:'Paid GPU (included)',m:'Either'},
+{d:'cv',a:'media',t:'Detecting AI-generated images and videos, including new generators',p:'Build a detector that still works on images from generators it was never trained on, tested on Indian political and news content.',w:'New generators appear every month and most detectors break on them.',o:'PI',B:'Build a dataset of real and generated media',E:'Build a detection tool for journalists',R:'A detector that generalises to unseen generators',v:'CVPR or ICCV workshops, ACM Multimedia',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'speech',a:'agri',t:'A voice assistant for farmers in their own dialect',p:'Farmers call and ask in Bhojpuri, Marathi or Kannada; the assistant answers from official crop advisories and speaks back.',w:'Speech-to-speech AI and retrieval have just become good enough, but dialects are still poorly served.',o:'IS',B:'Record and transcribe dialect questions (with consent)',E:'Build the voice pipeline with answers grounded in advisories',R:'',v:'',s:'A voice helpline for agritech companies and FPOs',c:'Paid GPU (included)',m:'Industry'},
+{d:'speech',a:'core',t:'Speech recognition for code-mixed and dialect speech',p:'Improve speech recognition for Hinglish and low-resource dialects with very little labelled audio.',w:'Most Indians mix languages, and current models still struggle with it.',o:'PS',B:'Build a code-mixed test set',E:'Fine-tune an open speech model and measure it',R:'A data-efficient training method for new dialects',v:'Interspeech, ICASSP',s:'Speech recognition for Indian call centres',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'speech',a:'edu',t:'Dubbing lectures into Indian languages in the teacher’s own voice',p:'Translate spoken lectures into other Indian languages while keeping the teacher’s voice and timing.',w:'Speech translation that preserves the voice is new, and could open every lecture to every language.',o:'PS',B:'Build a parallel lecture test set',E:'Build the dubbing pipeline end to end',R:'Better timing and voice preservation',v:'Interspeech, ICASSP, ACL',s:'Lecture dubbing for ed-tech platforms',c:'Paid GPU (included)',m:'Either'},
+{d:'speech',a:'health',t:'Early signs of depression or memory decline in speech',p:'Study whether short voice recordings can flag early signs of depression or cognitive decline, with clinicians involved.',w:'Speech is a cheap, non-invasive health signal and research is accelerating.',o:'P',B:'Prepare and analyse open research datasets',E:'Build a careful screening prototype',R:'Robust models across languages and accents',v:'Interspeech, ICASSP, health AI workshops',s:'',c:'Free GPU',m:'PhD researcher'},
+{d:'gen',a:'edu',t:'Turning a textbook paragraph into an explainer animation',p:'Generate short, accurate animations of science concepts from text, with the steps in the right order.',w:'Video generation is exploding, but accurate, controllable educational content is unsolved.',o:'PS',B:'Build a set of concepts with reference animations',E:'Build a text-to-animation pipeline using code and video models',R:'Controlling generated video so it stays accurate',v:'CVPR or NeurIPS workshops, AIED',s:'Explainer videos on demand for teachers',c:'Paid GPU (included)',m:'Either'},
+{d:'gen',a:'media',t:'Watermarks that survive editing',p:'Hide an invisible mark in generated images that survives cropping, compression and screenshots, so their origin can be proven.',w:'Governments are starting to require labels on AI content, and current watermarks are easy to break.',o:'PI',B:'Build an attack suite of common edits',E:'Build a mark-and-verify tool',R:'A more robust watermarking method',v:'CVPR or ICCV workshops, security venues',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'gen',a:'agri',t:'Synthetic images to train detectors for rare diseases and defects',p:'Use diffusion models to create realistic examples of rare crop diseases or defects, and test whether they improve detectors.',w:'Synthetic data is now a mainstream way to fix data shortages.',o:'PI',B:'Collect the few real rare examples and a test set',E:'Build the generate-filter-train pipeline',R:'Measure when synthetic data helps and when it hurts',v:'CVPR workshops, NeurIPS workshops',s:'',c:'Paid GPU (included)',m:'Either'},
+{d:'gen',a:'media',t:'Game and AR assets in Indian art styles from text',p:'Generate 3D assets in styles like Madhubani or Warli from a text prompt, ready for games and AR.',w:'Text-to-3D is improving fast but ignores most of the world’s art traditions.',o:'S',B:'Build a style reference set with artists’ permission',E:'Build the text-to-3D pipeline and export tools',R:'',v:'',s:'An asset store for Indian game studios',c:'Paid GPU (included)',m:'Industry'},
+{d:'robot',a:'core',t:'Teaching a low-cost robot arm with a vision-language-action model',p:'Fine-tune an open VLA model on a ₹20,000-class robot arm so it follows instructions like “put the red block in the cup”.',w:'Robot foundation models are the hottest area in robotics, and cheap open arms just made them affordable.',o:'PS',B:'Collect demonstrations by teleoperation',E:'Build the training and deployment loop',R:'Better learning from fewer demonstrations',v:'CoRL, ICRA or IROS workshops',s:'Robot automation for small labs and kitchens',c:'Robot kit or simulator',m:'PhD researcher'},
+{d:'robot',a:'agri',t:'A weeding robot trained in simulation',p:'Train a robot to spot and remove weeds in simulation, then transfer it to real field images and a small rover.',w:'Sim-to-real transfer is a core open problem and agriculture is a big real-world test.',o:'PS',B:'Build the simulated field and label real images',E:'Train and test the perception and control stack',R:'Reduce the gap between simulation and reality',v:'ICRA or IROS workshops, agricultural robotics venues',s:'Precision weeding for farms',c:'Robot kit or simulator',m:'PhD researcher'},
+{d:'robot',a:'climate',t:'Drones that follow spoken search instructions after a flood',p:'A drone that understands instructions like “search the rooftops near the school” and reports what it finds.',w:'Vision-language navigation is new, and disaster response needs it.',o:'PI',B:'Build simulated flood scenes and instructions',E:'Build the navigation and reporting system in simulation',R:'Better grounding of language to aerial views',v:'ICRA or IROS workshops, humanitarian AI workshops',s:'',c:'Robot kit or simulator',m:'Either'},
+{d:'robot',a:'mfg',t:'Learning delicate assembly from a few demonstrations',p:'Use diffusion policies to teach a robot fine assembly steps from 20 to 50 demonstrations.',w:'Diffusion policies are a breakthrough in robot learning, but data efficiency is still open.',o:'P',B:'Reproduce a published diffusion-policy result in simulation',E:'Build the data collection and training pipeline',R:'A more data-efficient policy method',v:'CoRL, ICRA',s:'',c:'Robot kit or simulator',m:'PhD researcher'},
+{d:'rl',a:'core',t:'Making small models reason better with verifiable rewards',p:'Train small open models on maths and code with reinforcement learning, where the reward comes from checking the answer.',w:'This is how today’s reasoning models were built, and it is still poorly understood at small scale.',o:'P',B:'Reproduce a published small-scale result',E:'Build an efficient training pipeline on one GPU',R:'Study what makes the training work or fail',v:'NeurIPS, ICLR or ICML workshops',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'rl',a:'mob',t:'Smarter traffic signals for Indian junctions',p:'Train RL agents in the SUMO traffic simulator to time signals for mixed Indian traffic, and compare with fixed timers.',w:'Multi-agent RL for real cities is an active research area, and Indian traffic is uniquely hard.',o:'PI',B:'Build a simulated junction from real map data',E:'Train and compare signal policies',R:'Coordinating many junctions together',v:'AAMAS, NeurIPS or KDD workshops',s:'',c:'Free GPU',m:'Either'},
+{d:'rl',a:'climate',t:'Scheduling solar batteries with offline RL',p:'Learn when to charge and discharge a battery from past solar and price data alone, without risky trial and error.',w:'Offline RL is promising for energy, where experiments on the real grid are not allowed.',o:'PS',B:'Prepare open solar and tariff data',E:'Build the scheduler and a simulator to test it',R:'A safer offline RL method for this setting',v:'ACM e-Energy, NeurIPS climate workshops',s:'Battery optimisation for rooftop solar users',c:'Free GPU',m:'Either'},
+{d:'rl',a:'retail',t:'Inventory decisions for quick-commerce dark stores',p:'Decide how much of each product to stock in a dark store each day to cut waste and stock-outs.',w:'Quick commerce is booming in India and inventory is its biggest cost.',o:'IS',B:'Build a realistic demand simulator',E:'Build and compare RL and forecasting policies',R:'',v:'',s:'Inventory software for quick-commerce and kirana chains',c:'Free GPU',m:'Industry'},
+{d:'trust',a:'core',t:'Looking inside a language model with sparse autoencoders',p:'Find the internal features a small open model uses for concepts across English and Indian languages.',w:'Mechanistic interpretability is one of the fastest-growing research areas in AI.',o:'P',B:'Reproduce a published sparse-autoencoder result',E:'Build tools to explore and visualise features',R:'Find and test multilingual features',v:'ICML, NeurIPS or ICLR interpretability workshops',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'trust',a:'core',t:'Safety testing of chatbots in Indian languages',p:'Measure how easily chatbots can be pushed into harmful answers in Hindi, Tamil and code-mixed text, and test defences.',w:'Safety tests are mostly English-only, and attacks in other languages often work better.',o:'PI',B:'Write and translate test prompts carefully',E:'Build an automated red-teaming harness',R:'A defence that works across languages',v:'ACL or EMNLP, NeurIPS safety workshops',s:'',c:'Free GPU',m:'Either'},
+{d:'trust',a:'fin',t:'Auditing loan and hiring models for bias',p:'Check whether credit or hiring models treat people differently by gender, region or language, and test fixes.',w:'Regulators are starting to ask for fairness audits, and Indian contexts are rarely studied.',o:'PI',B:'Build realistic synthetic applicant data',E:'Build an audit toolkit and report',R:'Fairness methods for Indian attributes',v:'FAccT, AIES, KDD workshops',s:'An AI audit service for fintechs',c:'Laptop',m:'Either'},
+{d:'trust',a:'health',t:'Hospitals training one model without sharing patient data',p:'Use federated learning so several hospitals improve a diagnosis model while their patient data never leaves the building.',w:'Privacy laws make data sharing hard, and federated learning is the main answer.',o:'PI',B:'Simulate hospitals with an open medical dataset',E:'Build the federated training system',R:'Handle hospitals whose data looks very different',v:'MICCAI workshops, NeurIPS federated learning workshops',s:'',c:'Free GPU',m:'PhD researcher'},
+{d:'edge',a:'edu',t:'An offline AI assistant on a ₹8,000 phone',p:'Run a useful small language model fully offline on low-end Android phones for students without reliable internet.',w:'Small, quantised models are improving fast, but low-end phones are rarely the target.',o:'PS',B:'Benchmark small models on real budget phones',E:'Build the offline app with a quantised model',R:'Compression that keeps Indian-language quality',v:'EMNLP efficient NLP workshops, MLSys workshops',s:'An offline study assistant',c:'Laptop',m:'Either'},
+{d:'edge',a:'core',t:'Cutting the cost of serving LLMs',p:'Make an open LLM answer faster and cheaper using speculative decoding and memory compression, and measure the trade-offs.',w:'Inference cost is now the biggest line in many AI budgets.',o:'PI',B:'Build a careful speed and cost benchmark',E:'Build an optimised serving setup',R:'A new speed-up method',v:'MLSys, NeurIPS or ICML workshops',s:'',c:'Paid GPU (included)',m:'Either'},
+{d:'edge',a:'agri',t:'TinyML sensors that hear crop pests',p:'Detect pest activity from sound or vibration on a microcontroller that runs for months on a battery.',w:'TinyML brings AI to places without power or internet.',o:'IS',B:'Record and label pest sounds',E:'Build and deploy the model on a microcontroller',R:'',v:'',s:'Low-cost pest alerts for farmers',c:'Laptop',m:'Industry'},
+{d:'edge',a:'retail',t:'Privacy-safe footfall and safety analytics on shop cameras',p:'Count visitors and spot safety issues on the camera itself, so no video ever leaves the shop.',w:'Edge AI plus privacy rules make on-device video analytics the new default.',o:'IS',B:'Build a test set from open video',E:'Build and optimise the on-camera model',R:'',v:'',s:'Analytics for small retailers',c:'Laptop',m:'Industry'},
+{d:'data',a:'climate',t:'Forecasting power demand with time-series foundation models',p:'Test whether new time-series foundation models beat traditional methods for state-level electricity demand in India.',w:'Time-series foundation models are new, and nobody knows yet where they really work.',o:'PI',B:'Collect and clean public demand and weather data',E:'Build the forecasting and evaluation pipeline',R:'Fine-tuning methods for Indian seasonality',v:'NeurIPS or ICML time-series workshops, ACM e-Energy',s:'',c:'Free GPU',m:'Either'},
+{d:'data',a:'fin',t:'Catching payment fraud with graph neural networks',p:'Spot fraud rings in a large synthetic payment network, where fraudsters work in groups.',w:'Graph ML is how leading payment companies catch organised fraud.',o:'PI',B:'Build a realistic synthetic transaction graph',E:'Build and benchmark graph models',R:'Detect new fraud patterns as they appear',v:'KDD workshops, CODS-COMAD',s:'',c:'Free GPU',m:'Either'},
+{d:'data',a:'agri',t:'Predicting crop yield for every district',p:'Combine satellite images, weather and soil data to forecast district-level crop yield weeks before harvest.',w:'Yield forecasts drive food security and crop insurance, and new satellite models help.',o:'PI',B:'Assemble the district dataset',E:'Build the forecasting pipeline and maps',R:'Better use of satellite time series',v:'NeurIPS climate workshops, IGARSS',s:'',c:'Free GPU',m:'Either'},
+{d:'data',a:'retail',t:'Ask your sales data questions in plain language',p:'An agent that answers business questions over messy spreadsheets in English or Hindi, and shows its working.',w:'LLMs on tabular data are a fast-moving area with obvious business demand.',o:'S',B:'Collect real-style business questions and answers',E:'Build the agent and its checks',R:'',v:'',s:'Analytics for small businesses',c:'Free GPU',m:'Industry'},
+{d:'sci',a:'health',t:'TB screening from chest X-rays that works in every hospital',p:'Fine-tune a medical imaging foundation model for tuberculosis and make it robust across different hospitals and machines.',w:'Medical foundation models are new, and India carries a large share of the world’s TB.',o:'PI',B:'Prepare open X-ray datasets and a test split',E:'Build the screening tool with uncertainty flags',R:'Robustness across hospitals and devices',v:'MICCAI workshops, MIDL',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'sci',a:'climate',t:'Sharper monsoon forecasts with AI weather models',p:'Use AI weather models to produce finer, district-level forecasts of extreme monsoon rain.',w:'AI weather models now rival traditional forecasting, but local extremes are hard.',o:'P',B:'Prepare public reanalysis and rain-gauge data',E:'Run and evaluate an open AI weather model',R:'Downscaling method for local extremes',v:'NeurIPS climate workshops, AGU or EGU sessions',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'sci',a:'climate',t:'Flood and heat maps from satellite foundation models',p:'Fine-tune an open earth-observation foundation model to map floods and urban heat islands in Indian cities.',w:'Geospatial foundation models are new and open, and Indian cities need these maps.',o:'PI',B:'Label flood and heat examples on satellite images',E:'Build the mapping pipeline and a city dashboard',R:'Better results with few labels',v:'IGARSS, CVPR earth vision workshop',s:'',c:'Free GPU',m:'Either'},
+{d:'sci',a:'sci',t:'Designing enzymes that break down plastic',p:'Use protein language models and generative design to propose enzyme variants that could break down plastics, ranked for lab testing.',w:'AI protein design is one of the biggest scientific breakthroughs of the decade.',o:'P',B:'Reproduce a published protein-design pipeline',E:'Build the scoring and ranking workflow',R:'New design or scoring ideas',v:'NeurIPS or ICML machine learning for biology workshops',s:'',c:'Paid GPU (included)',m:'PhD researcher'},
+{d:'sci',a:'sci',t:'Finding better battery materials with machine-learned simulations',p:'Use machine-learned interatomic potentials to screen candidate battery materials far faster than traditional simulation.',w:'ML potentials are transforming materials science.',o:'P',B:'Reproduce a screening result on a small set',E:'Build the screening pipeline',R:'Improve accuracy for new material families',v:'NeurIPS AI for science workshops',s:'',c:'Paid GPU (included)',m:'PhD researcher'}];
+const LV={B:'Builder',E:'Engineer',R:'Research'};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const dn=Object.fromEntries(D.map(x=>[x.k,x.n])),an=Object.fromEntries(A.map(x=>[x.k,x.n]));
+const st={d:'',a:'',o:'',l:''};
+document.getElementById('fPj').textContent=PJ.length;
+
+const mx=document.getElementById('mx');
+const cnt=(d,a)=>PJ.filter(p=>p.d===d&&p.a===a).length;
+mx.innerHTML=`<colgroup><col class="lab">${A.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th>${A.map(a=>`<th scope="col"><span>${a.n}</span></th>`).join('')}</tr></thead><tbody>${D.map(d=>`<tr><th scope="row">${d.n}</th>${A.map(a=>{const n=cnt(d.k,a.k);return `<td><button class="cell ${n>2?'l3':n>1?'l2':n?'l1':''}" data-d="${d.k}" data-a="${a.k}" ${n?'':'disabled'} aria-label="${d.n}, ${a.n}: ${n} project${n===1?'':'s'}">${n||''}</button></td>`}).join('')}</tr>`).join('')}</tbody>`;
+mx.addEventListener('click',ev=>{const b=ev.target.closest('.cell');if(!b||b.disabled)return;st.d=b.dataset.d;st.a=b.dataset.a;render();document.getElementById('list').scrollIntoView({block:'start'})});
+
+const fd=document.getElementById('fd'),fa=document.getElementById('fa');
+fd.insertAdjacentHTML('beforeend',D.map(d=>`<option value="${d.k}">${d.n}</option>`).join(''));
+fa.insertAdjacentHTML('beforeend',A.map(a=>`<option value="${a.k}">${a.n}</option>`).join(''));
+fd.addEventListener('change',()=>{st.d=fd.value;render()});
+fa.addEventListener('change',()=>{st.a=fa.value;render()});
+const chipset=(el,opts,key)=>{el.innerHTML=opts.map(([v,t])=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${st[key]===v}">${t}</button>`).join('')};
+const fo=document.getElementById('fo'),fl=document.getElementById('fl');
+fo.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b){st.o=b.dataset.v;render()}});
+fl.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b){st.l=b.dataset.v;render()}});
+document.getElementById('clr').addEventListener('click',()=>{st.d=st.a=st.o=st.l='';render()});
+
+document.getElementById('doms').innerHTML=D.map(d=>{const n=PJ.filter(p=>p.d===d.k).length;return `<div class="dm"><h3>${d.n}</h3><p>${d.s}</p><button class="chip" type="button" data-dom="${d.k}">See ${n} projects</button></div>`}).join('');
+document.getElementById('doms').addEventListener('click',ev=>{const b=ev.target.closest('[data-dom]');if(b){st.d=b.dataset.dom;st.a='';render();document.getElementById('list').scrollIntoView({block:'start'})}});
+
+const card=p=>`<article class="pj"><div class="tags">${[...p.o].map(o=>`<span class="tag o">${O[o]}</span>`).join('')}<span class="tag">${esc(dn[p.d])}</span><span class="tag">${esc(an[p.a])}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p><p><b>Why now:</b> ${esc(p.w)}</p><div class="roles">${['B','E','R'].filter(k=>p[k]).map(k=>`<div><b>${LV[k]}</b><span>${esc(p[k])}</span></div>`).join('')}</div><div class="meta">${p.v?`<div><span>Paper target:</span> <b>${esc(p.v)}</b></div>`:''}${p.s?`<div><span>Startup angle:</span> <b>${esc(p.s)}</b></div>`:''}<div><span>Compute:</span> <b>${esc(p.c)}</b> · <span>Mentor:</span> <b>${esc(p.m)}</b></div></div></article>`;
+
+const render=()=>{
+fd.value=st.d;fa.value=st.a;
+chipset(fo,[['','Any'],['P','Paper'],['I','Industry'],['S','Startup']],'o');
+chipset(fl,[['','Any'],['B','Builder'],['E','Engineer'],['R','Research']],'l');
+mx.querySelectorAll('.cell').forEach(c=>c.classList.toggle('on',c.dataset.d===st.d&&c.dataset.a===st.a));
+const list=PJ.filter(p=>(!st.d||p.d===st.d)&&(!st.a||p.a===st.a)&&(!st.o||p.o.includes(st.o))&&(!st.l||p[st.l]));
+document.getElementById('cnt').textContent=`${list.length} project${list.length===1?'':'s'}${st.d?' in '+dn[st.d]:''}${st.a?' for '+an[st.a]:''}`;
+document.getElementById('clr').hidden=!(st.d||st.a||st.o||st.l);
+document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No projects match these filters yet. Clear a filter, or propose one as a mentor.</p>'};
+render();
+}
+</script>
+</body>
+</html>
